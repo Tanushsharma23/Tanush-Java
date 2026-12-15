@@ -1,0 +1,57 @@
+STUDENT MANAGEMENT SYSTEM
+Java Swing  |  JDBC  |  SQLite
+
+START ON WINDOWS
+1. Right-click the ZIP, select Extract All, and open Student-Management.
+   Use a writable location such as Documents.
+2. Double-click run.bat. A desktop JDK 17 or 21 is recommended (minimum 11).
+   If Java is missing, install a JDK and add its bin directory to PATH.
+   Reopen Command Prompt and check java -version and javac -version.
+3. Keep lib, sql, students.db and StudentManagement.jar together.
+   SQLite is included. No server, password or internet connection is needed.
+
+On Windows, macOS or Linux you can also open a terminal in this folder:
+    java -jar StudentManagement.jar
+
+TRY IT
+The starting database has seven fictional students. Add ST-108, Sana Khan,
+ECE, semester 3, marks 88. Search for sana and click the matching row.
+Change marks to 94, click Update, then close and reopen to check the change.
+Select ST-108 and try 110. Check that the row still says 94.
+Click Delete, then Cancel. Click Delete again and confirm to remove ST-108.
+Clear form leaves saved rows alone. Show all resets the search.
+The app is for single-user practice. Use only fictional data. For a fresh
+register, close the app and move students.db to a backup folder before
+restarting. The program will create a new, empty database.
+
+LEARN AND REBUILD
+Use this as a reference. The assignment requires individual implementation.
+Read src/Student.java, src/StudentDB.java and src/StudentApp.java in that
+order. Try implementing search yourself and adding a branch filter. Test it
+with your own examples and explain each change. Replace the screenshots
+and printed source with your own final version after changes.
+
+After editing the Java files, close the app, double-click build.bat, then
+run.bat. The launcher uses the JAR, so source edits require a rebuild.
+On macOS or Linux with a JDK, from this folder:
+    mkdir -p out
+    javac --release 11 -encoding UTF-8 -d out src/*.java
+    jar cfm StudentManagement.jar manifest.txt -C out .
+    java -jar StudentManagement.jar
+
+PRINT AND STUDY
+docs/Project-Guide.pdf contains the ER diagram, flowchart, an outline for
+ten handwritten pages, a demonstration and viva questions.
+docs/Source-Listing.pdf contains all three Java files and the table script.
+screenshots/ contains seven PNGs and a print PDF. These are app panel
+captures from a test run. Window borders depend on the operating system.
+sql/schema.sql is read at startup. Try sql/practice.sql only in a separate
+SQLite practice database after running the schema. The example rolls back.
+Keep the database and scripts with the digital project.
+
+TROUBLESHOOTING
+"No suitable driver" - restore the original lib folder.
+"sql/schema.sql" missing - start from the extracted project folder.
+Write error - close other copies, check permissions and try Documents.
+The bundled Xerial SQLite JDBC 3.50.3.0 driver includes its licence notices
+in META-INF/maven/org.xerial/sqlite-jdbc/ inside the unmodified driver JAR.
